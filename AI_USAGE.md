@@ -29,6 +29,7 @@ What AI helped with (Saeed):
 - Explaining the steps, commands and error messages (git, gh, Docker, Compose).
 - Drafting my sections of docs/ENGINEERING_DECISIONS.md and my evidence entries.
 - Drafting pull request descriptions and review comments. Two comments were posted to GitHub by the assistant from my account, at my request, after I saw the draft: the F2 review comment on PR #5 and the post-merge review note on PR #3 (posted after the merge and dated that way).
+- This documentation-fix pull request and its audit were prepared with Claude Code and checked by a second AI model (Codex). The assistant created the branch and opened the pull request from my account at my request. Lozan reviews and merges it; I do not.
 
 What Saeed verified himself:
 - Ran pytest (13 passed) and ruff (clean).
