@@ -1,63 +1,78 @@
-# Task API — uniform course starter (v1)
+# task-api-midterm
 
-This is the **starting point**, not a complete midterm solution. Work in pairs; preserve commit/PR evidence.
+Task API (FastAPI + SQLAlchemy) with tests, GitHub Actions CI, Docker and Docker Compose with PostgreSQL.
+Team: saeedkhoury and Lozan-Amer. DevOps midterm 2.0.
 
 ## Prerequisites
-Python 3.11+; Git; Ubuntu on WSL2 or Linux; Docker for later assignment steps.
-Run all shell commands from the project root in Ubuntu; use VS Code for editing.
+- Git, Python 3.11+, Docker Desktop (running).
+- Windows: Ubuntu on WSL2 with Docker Desktop WSL integration enabled. Run all commands in Ubuntu.
 
-## First run (Ubuntu terminal)
+## Get the code
 ```bash
-cd task-api-starter
+git clone https://github.com/saeedkhoury/task-api-midterm.git
+cd task-api-midterm
+```
+
+## Run locally (SQLite)
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --reload
 ```
-Visit http://127.0.0.1:8000/docs and http://127.0.0.1:8000/health .
-First run creates `data/tasks.db` (SQLite). Stop server with Ctrl+C.
+Open http://127.0.0.1:8000/docs and http://127.0.0.1:8000/health (expect {"status":"ok"}). Stop with Ctrl+C.
 
-## Seed data (optional)
-In a *second* terminal inside the root, with venv active:
-```bash
-python -m app.seed
-```
-Seed is idempotent based on title; repeats do not add duplicates.
+Optional seed data, in a second terminal with the venv active: `python -m app.seed`
 
-## Test / lint (baseline only)
+## Tests and lint
 ```bash
 python -m pytest -v
 python -m ruff check .
 ```
-There are only **two smoke tests**. You must add >=4 meaningful tests for M3.
 
-## API examples (server must be running)
+## Docker build and run
 ```bash
-curl -i http://127.0.0.1:8000/health
-curl -i http://127.0.0.1:8000/tasks
-curl -i -X POST http://127.0.0.1:8000/tasks -H 'Content-Type: application/json' -d '{"title":"Review PR"}'
-curl -i -X PATCH http://127.0.0.1:8000/tasks/1 -H 'Content-Type: application/json' -d '{"status":"done"}'
-curl -i -X DELETE http://127.0.0.1:8000/tasks/1
+docker ps    # nothing else may use port 8000
+docker build -t task-api:local .
+docker run -d --name task-api -p 8000:8000 task-api:local
+for i in $(seq 1 15); do curl -fs -o /dev/null http://127.0.0.1:8000/health && break; sleep 1; done
+curl -fsS -i http://127.0.0.1:8000/health
+docker rm -f task-api
 ```
-`PATCH` and `DELETE` on id 1 work only if id 1 exists. Check IDs via GET /tasks.
 
-## PostgreSQL option
-You must run a PostgreSQL service **separately** (later via Compose in the assignment).
-Set `DATABASE_URL` in Ubuntu shell before starting app:
+## Docker Compose with PostgreSQL
 ```bash
-export DATABASE_URL='postgresql+psycopg://taskuser:YOUR_PASSWORD@localhost:5432/taskdb'
-python -m uvicorn app.main:app --reload
+cp .env.example .env    # then edit .env and choose a password (letters and digits)
+docker compose up -d --build
+for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8000/health && break; sleep 2; done
+docker compose ps    # db healthy, api Up
+curl -fsS -i -X POST http://127.0.0.1:8000/tasks -H 'Content-Type: application/json' -d '{"title":"Persist me"}'
+docker compose down    # do NOT add -v, it deletes the data
+docker compose up -d
+for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8000/health && break; sleep 2; done
+curl -fsS -i http://127.0.0.1:8000/tasks    # the task is still there
+docker compose down
 ```
-Host `localhost` is suitable when PostgreSQL is accessible at that address from the running process. **Inside an API Compose container, use the PostgreSQL service name** (e.g., `db`) as the host; `localhost` points back to the API container. Never commit credentials or `.env`.
+Never commit `.env`.
 
-## Assignment work deliberately NOT provided
-No Dockerfile, no `compose.yaml`, no GitHub Actions workflow, and no completed PR/review history. Students create these and document E1–E6.
+## CI
+GitHub Actions (`.github/workflows/ci.yml`) runs ruff, pytest and a Docker build on pull requests and on pushes to main.
 
-## Common problems
-- `ModuleNotFoundError`: activate venv, install requirements, run from project root.
-- DB file error: ensure `data/` exists and working directory is the repository root.
-- Port busy: stop earlier server (`Ctrl+C`) or choose another port (`--port 8001`).
-- PostgreSQL connection refused: DB server not running/URL/host/port incorrect; SQLite works without PostgreSQL.
-- `404` on update/delete: ID does not exist; create a task first.
+## Working agreement
+Work on branches and open pull requests. The partner reviews and merges. No merge while CI is red and no force push.
 
-Refer to `docs/API_SPEC.md` and `evidence/MIDTERM_EVIDENCE.md`.
+## Troubleshooting
+- ModuleNotFoundError: activate the venv, install requirements, run from the project root.
+- Port 8000 busy: run `docker ps`, then `docker compose down` or `docker rm -f NAME`.
+- Container exits: `docker ps -a` and `docker logs NAME`.
+- API cannot reach the database in Compose: the host in DATABASE_URL must be `db`, not localhost.
+- Data missing after restart: the volume was removed with `docker compose down -v`.
+
+## Replay from a clean clone
+```bash
+git clone https://github.com/saeedkhoury/task-api-midterm.git "replay-$(date +%s)"
+```
+Enter the new folder and follow this README only.
+
+## More documentation
+docs/API_SPEC.md, docs/ENGINEERING_DECISIONS.md, evidence/MIDTERM_EVIDENCE.md, AI_USAGE.md
