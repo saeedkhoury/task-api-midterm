@@ -64,3 +64,19 @@ Screenshots are in evidence/screenshots/.
 - Root cause: services are reached by their service name, and dbx does not exist.
 - Fix: git checkout -- compose.yaml ; docker compose up -d --build
 - Verification: POST /tasks and GET /tasks work again. The volume was not deleted.
+
+### Saeed's screenshots (2026-12-22, Saeed)
+- E1_PR3_review.png: PR #3 with my review question, my approval, the merge, and my post-merge note.
+- E2_pytest_ruff_saeed.png: 13 passed and ruff clean on my machine.
+- E5_F3_exited3.png: F3, container Exited (3) and the log "Could not import module".
+- E5_F3_fixed_200.png: F3 fixed, /health returns 200.
+- E6_compose_persist_saeed.png: Compose on my machine, the task is still there after down and up.
+- E_branch_protection.png: ruleset protect-main (1 approval, build-and-test required, no force push, empty bypass list).
+
+### Saeed's screenshots (2026-12-22, Saeed)
+- E1_PR3_review.png: PR #3 with my review question, my approval, the merge, and my post-merge note.
+- E2_pytest_ruff_saeed.png: 13 passed and ruff clean on my machine.
+- E5_F3_exited3.png: F3, container Exited (3) and the log "Could not import module".
+- E5_F3_fixed_200.png: F3 fixed, /health returns 200.
+- E6_compose_persist_saeed.png: Compose on my machine, the task is still there after down and up.
+- E_branch_protection.png: ruleset protect-main (1 approval, build-and-test required, no force push, empty bypass list).
