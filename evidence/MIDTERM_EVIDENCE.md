@@ -24,10 +24,17 @@ Screenshots are in evidence/screenshots/.
 - PR #3 Dockerfile, reviewed and merged by Saeed: https://github.com/saeedkhoury/task-api-midterm/pull/3
 - PR #6 Compose, reviewed and merged by Lozan: https://github.com/saeedkhoury/task-api-midterm/pull/6
 - Experiment PRs #4 and #5 were closed without merging.
+- Result: the changes reached main through pull requests.
+- Root cause: n/a (no failure).
+- Fix: n/a.
+- Verification: each PR page on GitHub shows its state and who merged it.
 
 ### E2 - Local tests and lint (2026-12-22, Lozan)
 - Commands: python -m pytest -v ; python -m ruff check .
 - Result: 13 passed, 1 deprecation warning; All checks passed.
+- Root cause: n/a (no failure).
+- Fix: n/a.
+- Verification: the CI check passed on documentation PR #7.
 
 ### E3/E4 - F1 failing test (2026-12-22, Saeed)
 - Break: commit 7fdf91d changed the default task status to done.
@@ -55,6 +62,9 @@ Screenshots are in evidence/screenshots/.
 ### E5 - Docker build and health (2026-12-22, Lozan)
 - Commands: docker build -t task-api:local . ; docker run -d --name task-api -p 8000:8000 task-api:local ; curl /health
 - Result: HTTP 200.
+- Root cause: n/a (no failure).
+- Fix: n/a.
+- Verification: repeated from a clean clone of commit 29b1882; GET /health returned 200.
 
 ### E6 - Compose with PostgreSQL, and F4 (2026-12-22, Lozan)
 - Commands: docker compose up -d --build ; docker compose ps ; GET /tasks
@@ -64,14 +74,6 @@ Screenshots are in evidence/screenshots/.
 - Root cause: services are reached by their service name, and dbx does not exist.
 - Fix: git checkout -- compose.yaml ; docker compose up -d --build
 - Verification: POST /tasks and GET /tasks work again. The volume was not deleted.
-
-### Saeed's screenshots (2026-12-22, Saeed)
-- E1_PR3_review.png: PR #3 with my review question, my approval, the merge, and my post-merge note.
-- E2_pytest_ruff_saeed.png: 13 passed and ruff clean on my machine.
-- E5_F3_exited3.png: F3, container Exited (3) and the log "Could not import module".
-- E5_F3_fixed_200.png: F3 fixed, /health returns 200.
-- E6_compose_persist_saeed.png: Compose on my machine, the task is still there after down and up.
-- E_branch_protection.png: ruleset protect-main (1 approval, build-and-test required, no force push, empty bypass list).
 
 ### Saeed's screenshots (2026-12-22, Saeed)
 - E1_PR3_review.png: PR #3 with my review question, my approval, the merge, and my post-merge note.
