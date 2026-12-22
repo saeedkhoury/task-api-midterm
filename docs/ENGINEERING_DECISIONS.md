@@ -63,7 +63,7 @@ Each section: Goal -> Choice -> Reason -> Risk -> Verification -> Best practice.
 
 ## PostgreSQL
 - Goal: Use a real database service instead of the default SQLite file.
-- Choice: Official postgres:16 image, credentials from environment variables, pg_isready healthcheck.
+- Choice: Official postgres:16 image, credentials from environment variables, pg_isready healthcheck over TCP (-h 127.0.0.1), so it passes only when the final server accepts network connections, not during the first-start initialisation.
 - Reason: A separate database service behaves more like production.
 - Risk: /health does not check the database, so it can answer ok while the database is unreachable.
 - Verification: POST /tasks and then GET /tasks through the API.
