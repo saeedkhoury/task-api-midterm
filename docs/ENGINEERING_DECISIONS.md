@@ -14,7 +14,7 @@ Each section: Goal -> Choice -> Reason -> Risk -> Verification -> Best practice.
   Lozan-Amer-patch-1 and PR #2, which we closed without merging. My approval of PR #3 has no text of its
   own, but before approving I left a concrete question on the PR ("Why is requirements copied before app? What would
   break?"), and after the merge I added a review note (dated after the merge, not backdated).
-- Verification: PR #1 (author Saeed, merged by Lozan before the protect-main ruleset existed; it has no recorded review text),
+- Verification: PR #1 (author Saeed, merged by Lozan before the protect-main ruleset existed, so it had no review at merge time; Lozan added a dated post-merge review comment on 2026-12-22),
   PR #3 (author Lozan, approved and merged by Saeed, with a review question before the approval and a review note after the merge), PR #6 (author Saeed, approved
   and merged by Lozan, review text recorded). Review texts and "merged by" are visible on each PR (E1).
 - Best practice: Small pull requests with a description of what and why; review the diff, run the change locally,
@@ -63,7 +63,7 @@ Each section: Goal -> Choice -> Reason -> Risk -> Verification -> Best practice.
 
 ## PostgreSQL
 - Goal: Use a real database service instead of the default SQLite file.
-- Choice: Official postgres:16 image, credentials from environment variables, pg_isready healthcheck.
+- Choice: Official postgres:16 image, credentials from environment variables, pg_isready healthcheck over TCP (-h 127.0.0.1), so it passes only when the final server accepts network connections, not during the first-start initialisation.
 - Reason: A separate database service behaves more like production.
 - Risk: /health does not check the database, so it can answer ok while the database is unreachable.
 - Verification: POST /tasks and then GET /tasks through the API.

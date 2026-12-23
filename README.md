@@ -4,7 +4,7 @@ Task API (FastAPI + SQLAlchemy) with tests, GitHub Actions CI, Docker and Docker
 Team: saeedkhoury and Lozan-Amer. DevOps midterm 2.0.
 
 ## Prerequisites
-- Git, Python 3.11+, Docker Desktop (running).
+- Git, Python 3.12 or newer (CI uses 3.12; also run on 3.14), Docker Desktop (running).
 - Windows: Ubuntu on WSL2 with Docker Desktop WSL integration enabled. Run all commands in Ubuntu.
 
 ## Get the code
